@@ -1,0 +1,23 @@
+JOB PROGRESS PORTAL V2 - GITHUB SHARED CONFIGURATION
+=====================================================
+This edition retains the Version 2 tracker and adds a centrally published clients.json file.
+
+1. Back up your existing V2 data using History & Reports -> Download JSON Backup.
+2. Extract this ZIP. Upload index.html, styles.css, app.js, and clients.json to the ROOT of a GitHub Pages repository. Do not upload generate_config.js or your private progress backups.
+3. In GitHub repository Settings -> Pages, choose Deploy from a branch, select main and / (root), and save (if this method is available and approved).
+4. Open the published HTTPS site. The Shared job configuration panel should say "Configuration v1 is up to date" or "Published configuration v1 loaded".
+5. To edit shared job definitions, open Admin Settings on YOUR browser, add/edit clients/jobs/steps, and click Save Changes as needed.
+6. Click "Download clients.json for GitHub". It downloads a new file with the NEXT version number.
+7. In GitHub, replace the repository's clients.json with that downloaded file, commit the change, and wait for GitHub Pages deployment.
+8. Other employees refresh the site or click "Check for updates". They receive the new job templates. You can use the same steps for each future update.
+
+IMPORTANT BEHAVIOR
+- Everyone receives published client/job/step definitions. Admin edits made in a browser are NOT shared until clients.json is committed to GitHub.
+- The app compares clients.json version numbers. Each publication must increase the version integer (the Download button does this). Do not publish two different files with the same version.
+- When a new config version loads, the app updates the CURRENT month/quarter/half-year snapshots and tries to preserve step statuses and comments by stable IDs, falling back to matching job/step names. Older periods remain unchanged.
+- Renaming both a job and step or deleting a step may cause a prior status to no longer be associated with the updated template. Export backups first and test changes on sample data.
+- Browser LocalStorage holds all processing statuses, comments, and history. These do NOT synchronize between employees. Admin Settings is NOT password protected, and anybody can make local edits, but they cannot publish to the repository unless they have GitHub write access.
+- GitHub Pages is public hosting. Do not publish confidential client data, employee data, PHI, progress reports, or secrets without organizational approval. The example client/job names in clients.json are PUBLIC to anyone with access to the repository/site.
+- This site cannot be reliably tested by double-clicking index.html: browser fetch() commonly blocks file://. Test with GitHub Pages or a local HTTP server.
+- If your site is at a different URL from your previous V2 website, old LocalStorage data may not appear. Use V2 backup/restore.
+- If your organization does not permit publishing client names or workflow steps publicly, DO NOT deploy this configuration on public GitHub Pages. Use approved private/internal hosting instead.
